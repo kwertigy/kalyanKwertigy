@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import Header from './components/Header'
 import Bio from './components/Bio'
 import Tools from './components/Tools'
@@ -11,6 +11,8 @@ import LoadingScreen from './components/LoadingScreen'
 import Lenis from 'lenis'
 
 function App() {
+  const [mainState, setMainState] = useState('initial') // 'initial' | 'black-flash' | 'blur-in' | 'ready'
+
   useEffect(() => {
     // Lenis smooth scroll
     const prefersReduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -32,16 +34,46 @@ function App() {
     }
   }, [])
 
+  const handleStartMainTransition = () => {
+    setMainState('black-flash')
+
+    // Black flash turns to off-white after 350ms
+    setTimeout(() => {
+      setMainState('blur-in')
+    }, 350)
+
+    // Complete main blur-in transition (100% -> 0% blur)
+    setTimeout(() => {
+      setMainState('ready')
+    }, 1400)
+  }
+
   return (
     <>
-      {/* Full-screen Loading Overlay with Large Signature */}
-      <LoadingScreen />
+      {/* Full-screen Loading Overlay */}
+      <LoadingScreen onStartMainTransition={handleStartMainTransition} />
+
+      {/* Black-to-White Flash Transition Overlay */}
+      <div
+        className={`black-flash-overlay ${
+          mainState === 'black-flash'
+            ? 'active'
+            : mainState === 'blur-in' || mainState === 'ready'
+            ? 'fade-out'
+            : ''
+        }`}
+        aria-hidden="true"
+      />
 
       <div className="global-noise-overlay" aria-hidden="true" />
       <CustomCursor />
 
-      {/* Main Clean Centered Portfolio */}
-      <main className="container">
+      {/* Main Clean Portfolio with Blur-In Transition (100% -> 0% blur) */}
+      <main
+        className={`container main-blur-transition ${
+          mainState === 'blur-in' || mainState === 'ready' ? 'revealed' : ''
+        }`}
+      >
         <Header />
         <Bio />
         <Tools />

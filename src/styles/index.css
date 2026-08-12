@@ -49,6 +49,25 @@ html.lenis, html.lenis body {
   scroll-behavior: auto !important;
 }
 
+/* ===== Black-to-White Flash Overlay ===== */
+.black-flash-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  background-color: #000000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.black-flash-overlay.active {
+  opacity: 1;
+}
+
+.black-flash-overlay.fade-out {
+  opacity: 0;
+}
+
 /* ===== Global Fixed Noise Overlay ===== */
 .global-noise-overlay {
   position: fixed;
@@ -202,7 +221,7 @@ html.lenis, html.lenis body {
   100% { transform: scaleX(1); }
 }
 
-/* ===== Layout Container ===== */
+/* ===== Main Portfolio Container (Blur-In 100% -> 0%) ===== */
 .container {
   width: 100%;
   max-width: 600px;
@@ -214,6 +233,22 @@ html.lenis, html.lenis body {
   display: flex;
   flex-direction: column;
   gap: 3rem;
+}
+
+.main-blur-transition {
+  opacity: 0;
+  filter: blur(28px);
+  transform: scale(0.98);
+  will-change: filter, opacity, transform;
+  transition: filter 1s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 1s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.main-blur-transition.revealed {
+  opacity: 1;
+  filter: blur(0px);
+  transform: scale(1);
 }
 
 /* ===== Header ===== */
@@ -358,29 +393,17 @@ html.lenis, html.lenis body {
   gap: 0.5rem;
 }
 
-.footer-signature-wrap {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.35rem;
-}
-
-.footer-signature-img {
-  height: 52px;
-  width: auto;
-  mix-blend-mode: multiply;
-  transition: opacity 0.2s ease;
-}
-
-.footer-signature-img:hover {
-  opacity: 0.75;
-}
-
 .footer-contact-link {
   font-size: 13.5px;
   color: var(--text);
   text-decoration: underline;
   text-decoration-color: var(--text);
+}
+
+.footer-copyright-row {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
 }
 
 .footer-signal-icon {
