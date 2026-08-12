@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import Header from './components/Header'
 import Bio from './components/Bio'
 import Tools from './components/Tools'
@@ -12,11 +12,15 @@ import Lenis from 'lenis'
 
 function App() {
   const [mainState, setMainState] = useState('initial') // 'initial' | 'black-flash' | 'blur-in' | 'ready'
+  const hasTriggered = useRef(false)
 
   useEffect(() => {
     // Lenis smooth scroll
     const prefersReduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (prefersReduce) return
+    if (prefersReduce) {
+      setMainState('ready')
+      return
+    }
 
     const lenis = new Lenis({
       duration: 1.2,
@@ -35,14 +39,17 @@ function App() {
   }, [])
 
   const handleStartMainTransition = () => {
+    if (hasTriggered.current) return
+    hasTriggered.current = true
+
     setMainState('black-flash')
 
-    // Black flash turns to off-white after 350ms
+    // Black flash turns off after 350ms
     setTimeout(() => {
       setMainState('blur-in')
     }, 350)
 
-    // Complete main blur-in transition (100% -> 0% blur)
+    // Complete main blur-in transition (100% -> 0% blur) and lock ready state permanently
     setTimeout(() => {
       setMainState('ready')
     }, 1400)
@@ -50,25 +57,29 @@ function App() {
 
   return (
     <>
-      {/* Full-screen Loading Overlay */}
-      <LoadingScreen onStartMainTransition={handleStartMainTransition} />
+      {/* Full-screen Loading Overlay — runs only once at startup */}
+      {mainState !== 'ready' && (
+        <LoadingScreen onStartMainTransition={handleStartMainTransition} />
+      )}
 
-      {/* Black-to-White Flash Transition Overlay */}
-      <div
-        className={`black-flash-overlay ${
-          mainState === 'black-flash'
-            ? 'active'
-            : mainState === 'blur-in' || mainState === 'ready'
-            ? 'fade-out'
-            : ''
-        }`}
-        aria-hidden="true"
-      />
+      {/* Black-to-White Flash Overlay — active only during initial startup transition */}
+      {mainState !== 'ready' && (
+        <div
+          className={`black-flash-overlay ${
+            mainState === 'black-flash'
+              ? 'active'
+              : mainState === 'blur-in'
+              ? 'fade-out'
+              : ''
+          }`}
+          aria-hidden="true"
+        />
+      )}
 
       <div className="global-noise-overlay" aria-hidden="true" />
       <CustomCursor />
 
-      {/* Main Clean Portfolio with Blur-In Transition (100% -> 0% blur) */}
+      {/* Main Portfolio Container */}
       <main
         className={`container main-blur-transition ${
           mainState === 'blur-in' || mainState === 'ready' ? 'revealed' : ''
