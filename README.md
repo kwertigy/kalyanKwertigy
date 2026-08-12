@@ -1,56 +1,39 @@
-# Kalyan KV — Portfolio (React)
+# Kalyan KV — Portfolio
 
-Clean, minimal personal portfolio rebuilt in **React + Vite**.  
-Inspired by Benji Taylor, with better structure and room for advanced motion.
+Personal portfolio website of **Kalyan KV (kwertigy)** — Motion designer, editor & design engineer based in Bangalore, India.
 
-## Features
-- React 18 + Vite
-- Light / Dark mode with very smooth transitions
-- Minimal logo (KV mark) on the left
-- Handwritten-style signature (Caveat)
-- Rounded cards for work showcase
-- Clean typography and spacing
-- Fully responsive
-- Ready for Lenis, Framer Motion, liquid-gooey, scroll-driven animations later
+## Tech Stack
+- **Framework**: [React 18](https://reactjs.org/) + [Vite](https://vitejs.dev/)
+- **Smooth Scroll**: [Lenis](https://lenis.darkroom.engineering/)
+- **Icons**: [Lucide React](https://lucide.dev/)
+- **Typography & Styling**: Custom Vanilla CSS with Inter & Helvetica design system
 
-## Quick start
+## Local Development
 
-```bash
-cd kalyan-portfolio-react
-npm install
-npm run dev
-```
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/kwertigy/kalyanKwertigy.git
+   cd kalyanKwertigy
+   ```
 
-Open http://localhost:5173
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
 
-## Build for production
+3. Start the development server:
+   ```bash
+   npm run dev
+   ```
+   Open `http://localhost:5173/` in your browser.
 
+## Production Build
+
+To test the production build locally:
 ```bash
 npm run build
+npm run preview
 ```
 
-The `dist/` folder can be deployed to Vercel, Netlify, or GitHub Pages.
-
-## Next steps (advanced)
-- Add Lenis for buttery smooth scroll
-- Add Framer Motion for entrance + scroll-driven animations
-- Integrate `liquid-gooey` for the work cards
-- Drop in real video thumbnails / embeds
-- Implement the scroll-hero transformation (blur + invert + video maximize)
-
-## Structure
-```
-src/
-  components/
-    Header.jsx      ← logo + name
-    Bio.jsx
-    Tools.jsx
-    Projects.jsx
-    Works.jsx       ← showcase cards
-    Footer.jsx      ← signature
-    ThemeToggle.jsx
-  styles/
-    index.css
-  App.jsx
-  main.jsx
-```
+## License
+© 2026 Kalyan KV (kwertigy). All rights reserved.

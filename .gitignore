@@ -1,3 +1,9 @@
+# Environment Variables
+.env
+.env.local
+.env*.local
+*.local
+
 # Logs
 logs
 *.log
@@ -13,9 +19,8 @@ node_modules/
 # Production build
 dist/
 dist-ssr/
-*.local
 
-# Editor directories
+# Editor & System Files
 .vscode/*
 !.vscode/extensions.json
 .idea

@@ -63,9 +63,15 @@ export default function Footer() {
         </svg>
       </div>
 
-      <a href="mailto:contact-kwertigy@gmail.com" className="footer-contact-link">
-        contact-kwertigy@gmail.com
-      </a>
+      <div className="footer-links-row">
+        <a href="mailto:contact-kwertigy@gmail.com" className="footer-contact-link">
+          contact-kwertigy@gmail.com
+        </a>
+      </div>
+
+      <div className="footer-copyright-row">
+        <span>© 2026 Kalyan KV. All rights reserved.</span>
+      </div>
     </footer>
   )
 }
