@@ -7,7 +7,14 @@ export default function Projects() {
           <div className="table-row">
             <span className="table-year">2026</span>
             <div className="table-title-wrap">
-              <span className="table-title">BehindFrame</span>
+              <a
+                href="https://www.instagram.com/behindframein/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="table-title"
+              >
+                BehindFrame
+              </a>
               <span className="badge-new">New</span>
             </div>
             <span className="table-meta">Q3 2026</span>
