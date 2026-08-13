@@ -4,7 +4,7 @@ export default function Experience() {
       year: '2026',
       items: [
         {
-          role: 'Motion Designer — Vortex Studios',
+          role: 'Motion Designer — Vortex Films',
           meta: 'Now',
         },
       ],
@@ -13,17 +13,21 @@ export default function Experience() {
       year: '2025',
       items: [
         {
-          role: 'Motion Design Intern — Vortex Studios',
-          meta: 'Dec',
+          role: 'Motion Designer (Freelance) — Vortex Films',
+          meta: 'Aug 2026',
+        },
+        {
+          role: 'Founder — BehindFrame',
+          meta: 'Now',
         },
       ],
     },
     {
-      year: '2020',
+      year: '2022',
       items: [
         {
-          role: 'Freelance — kwertigy',
-          meta: '2026 · Now',
+          role: 'Motion Designer — Kwertigy',
+          meta: 'Now',
         },
       ],
     },
