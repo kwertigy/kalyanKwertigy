@@ -67,16 +67,27 @@ html, body {
               color 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* ===== Thermal Heat-Map Canvas Overlay ===== */
-.heat-trail-canvas {
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
-  pointer-events: none;
-  z-index: 9998;
+/* ===== Header Pure PNG Character Logo (Non-clickable) ===== */
+.header-logo-container {
+  width: 52px;
+  height: auto;
+  pointer-events: none !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.header-logo-img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  pointer-events: none !important;
+}
+
+.dark-mode-active .header-logo-img {
+  filter: invert(1);
   mix-blend-mode: screen;
-  filter: blur(4px) contrast(1.1);
 }
 
 /* Header Name Pure Blur Transition */
@@ -92,6 +103,18 @@ html, body {
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif !important;
   font-weight: 700 !important;
   letter-spacing: -0.03em !important;
+}
+
+/* ===== Thermal Heat-Map Canvas Overlay ===== */
+.heat-trail-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9998;
+  mix-blend-mode: screen;
+  filter: blur(4px) contrast(1.1);
 }
 
 /* ===== Dark Inverted Showcase Mode (Triggered on Edits View) ===== */
