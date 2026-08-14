@@ -1,3 +1,5 @@
+import React from 'react'
+
 export default function Projects() {
   return (
     <section className="projects">
@@ -11,7 +13,7 @@ export default function Projects() {
                 href="https://www.instagram.com/behindframein/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="table-title"
+                className="table-title project-title"
               >
                 BehindFrame
               </a>

@@ -5,7 +5,9 @@ import Tools from './components/Tools'
 import Experience from './components/Experience'
 import Projects from './components/Projects'
 import Footer from './components/Footer'
+import EditsPage from './components/EditsPage'
 import CustomCursor from './components/CustomCursor'
+import HeatTrailCanvas from './components/HeatTrailCanvas'
 import LoadingScreen from './components/LoadingScreen'
 import GrainySidePanel from './components/GrainySidePanel'
 import { playClickSound } from './utils/playClickSound'
@@ -14,8 +16,8 @@ import Lenis from 'lenis'
 
 function App() {
   const [mainState, setMainState] = useState('initial') // 'initial' | 'black-flash' | 'blur-in' | 'ready'
-  const [isInverted, setIsInverted] = useState(false)
-  const [isPageBlurring, setIsPageBlurring] = useState(false)
+  const [currentView, setCurrentView] = useState('bio') // 'bio' | 'edits'
+  const [isTransitioningView, setIsTransitioningView] = useState(false)
   const hasTriggered = useRef(false)
 
   useEffect(() => {
@@ -56,39 +58,45 @@ function App() {
     if (hasTriggered.current) return
     hasTriggered.current = true
 
-    // Activate Kindle E-Ink Black Blur Flash
     setMainState('black-flash')
 
-    // Dissolve Black Flash into Main Page Blur-In
     setTimeout(() => {
       setMainState('blur-in')
-    }, 420)
+    }, 550)
 
-    // Lock ready state permanently after full reveal
     setTimeout(() => {
       setMainState('ready')
-    }, 1600)
+    }, 1850)
   }
 
-  // Triggered when clicking "Kalyan KV" during Glimm WebGL sweep
-  const handleHeaderClickTransition = () => {
-    // 1. First blur the current page smoothly
-    setIsPageBlurring(true)
+  // Header name click: switch view
+  const handleHeaderNameClick = () => {
+    if (isTransitioningView) return
+    setIsTransitioningView(true)
 
-    // 2. Midpoint: toggle color theme & trigger loading screen reveal
     setTimeout(() => {
-      setIsInverted((prev) => !prev)
-      hasTriggered.current = false
-      setMainState('initial')
-      setIsPageBlurring(false)
-    }, 350)
+      setCurrentView((prev) => (prev === 'bio' ? 'edits' : 'bio'))
+      setIsTransitioningView(false)
+    }, 260)
   }
+
+  const handleDirectBackToBio = () => {
+    if (isTransitioningView) return
+    setIsTransitioningView(true)
+
+    setTimeout(() => {
+      setCurrentView('bio')
+      setIsTransitioningView(false)
+    }, 260)
+  }
+
+  const isDarkMode = currentView === 'edits'
 
   return (
-    <div className={`app-root ${isInverted ? 'inverted-theme' : ''}`}>
-      {/* Full-screen Loading Overlay */}
+    <div className={`app-root ${isDarkMode ? 'dark-mode-active' : ''}`}>
+      {/* Initial Startup Loading Screen */}
       {mainState !== 'ready' && (
-        <LoadingScreen onStartMainTransition={handleStartMainTransition} />
+        <LoadingScreen onComplete={handleStartMainTransition} />
       )}
 
       {/* Kindle E-Ink Black Blur Flash Overlay */}
@@ -105,20 +113,32 @@ function App() {
 
       <div className="global-noise-overlay" aria-hidden="true" />
       <GrainySidePanel />
+      <HeatTrailCanvas />
       <CustomCursor />
 
-      {/* Main Portfolio Container */}
+      {/* Main Shell Container */}
       <main
         className={`container main-blur-transition ${
           mainState === 'blur-in' || mainState === 'ready' ? 'revealed' : ''
-        } ${isPageBlurring ? 'page-blur-out' : ''}`}
+        }`}
       >
-        <Header onHeaderClick={handleHeaderClickTransition} />
-        <Bio />
-        <Tools />
-        <Experience />
-        <Projects />
-        <Footer />
+        {/* Clean Static Header */}
+        <Header onHeaderClick={handleHeaderNameClick} />
+
+        {/* Content Below Header with Blur Transition & Inverted Dark Mode */}
+        <div className={`content-below-header ${isTransitioningView ? 'is-blurring-out' : 'is-revealed'}`}>
+          {currentView === 'bio' ? (
+            <>
+              <Bio />
+              <Tools />
+              <Experience />
+              <Projects />
+              <Footer />
+            </>
+          ) : (
+            <EditsPage onBackToBio={handleDirectBackToBio} />
+          )}
+        </div>
       </main>
     </div>
   )

@@ -1,14 +1,14 @@
 import React, { useEffect, useState } from 'react'
 import annotationImg from '../assets/kwartygi-annotation.png'
 
-export default function LoadingScreen({ onStartMainTransition }) {
+export default function LoadingScreen({ onComplete }) {
   const [phase, setPhase] = useState('active') // 'active' | 'blurring' | 'done'
 
   useEffect(() => {
     // Hold loading screen for 2.2 seconds before blurring out
     const timer1 = setTimeout(() => {
       setPhase('blurring')
-      if (onStartMainTransition) onStartMainTransition()
+      if (onComplete) onComplete()
     }, 2200)
 
     const timer2 = setTimeout(() => {
@@ -19,7 +19,7 @@ export default function LoadingScreen({ onStartMainTransition }) {
       clearTimeout(timer1)
       clearTimeout(timer2)
     }
-  }, [onStartMainTransition])
+  }, [onComplete])
 
   if (phase === 'done') return null
 
