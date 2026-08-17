@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import Header from './components/Header'
 import Bio from './components/Bio'
 import Tools from './components/Tools'
@@ -8,17 +8,20 @@ import Footer from './components/Footer'
 import EditsPage from './components/EditsPage'
 import CustomCursor from './components/CustomCursor'
 import HeatTrailCanvas from './components/HeatTrailCanvas'
-import LoadingScreen from './components/LoadingScreen'
 import GrainySidePanel from './components/GrainySidePanel'
+import DiaGradient from './components/DiaGradient'
+import LoadingVideoScreen from './components/LoadingVideoScreen'
 import { playClickSound } from './utils/playClickSound'
 
 import Lenis from 'lenis'
 
 function App() {
-  const [mainState, setMainState] = useState('initial') // 'initial' | 'black-flash' | 'blur-in' | 'ready'
   const [currentView, setCurrentView] = useState('bio') // 'bio' | 'edits'
   const [isTransitioningView, setIsTransitioningView] = useState(false)
-  const hasTriggered = useRef(false)
+  const [isLoadingActive, setIsLoadingActive] = useState(true)
+
+  // Reveal phase: 'hidden' | 'revealing' | 'done'
+  const [revealPhase, setRevealPhase] = useState('hidden')
 
   useEffect(() => {
     // Global tactile click sound listener
@@ -28,45 +31,31 @@ function App() {
     window.addEventListener('pointerdown', handleGlobalClick, { passive: true })
 
     // Lenis smooth scroll
-    const prefersReduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (prefersReduce) {
-      setMainState('ready')
-    } else {
-      const lenis = new Lenis({
-        duration: 1.2,
-        easing: (t) => Math.min(1, 1 - Math.pow(1 - t, 3)),
-      })
+    const lenis = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1 - Math.pow(1 - t, 3)),
+    })
 
-      function raf(time) {
-        lenis.raf(time)
-        requestAnimationFrame(raf)
-      }
+    function raf(time) {
+      lenis.raf(time)
       requestAnimationFrame(raf)
-
-      return () => {
-        lenis.destroy()
-        window.removeEventListener('pointerdown', handleGlobalClick)
-      }
     }
+    requestAnimationFrame(raf)
 
     return () => {
+      lenis.destroy()
       window.removeEventListener('pointerdown', handleGlobalClick)
     }
   }, [])
 
-  const handleStartMainTransition = () => {
-    if (hasTriggered.current) return
-    hasTriggered.current = true
-
-    setMainState('black-flash')
-
-    setTimeout(() => {
-      setMainState('blur-in')
-    }, 550)
+  const handleLoadingComplete = () => {
+    setIsLoadingActive(false)
+    // Smooth reveal from black video background to clean white page
+    setRevealPhase('revealing')
 
     setTimeout(() => {
-      setMainState('ready')
-    }, 1850)
+      setRevealPhase('done')
+    }, 700)
   }
 
   // Header name click: switch view
@@ -94,33 +83,20 @@ function App() {
 
   return (
     <div className={`app-root ${isDarkMode ? 'dark-mode-active' : ''}`}>
-      {/* Initial Startup Loading Screen */}
-      {mainState !== 'ready' && (
-        <LoadingScreen onComplete={handleStartMainTransition} />
+      {/* 2-Loop Loading Video Screen Overlay */}
+      {isLoadingActive && (
+        <LoadingVideoScreen onComplete={handleLoadingComplete} />
       )}
-
-      {/* Kindle E-Ink Black Blur Flash Overlay */}
-      <div
-        className={`black-flash-overlay ${
-          mainState === 'black-flash'
-            ? 'active'
-            : mainState === 'blur-in'
-            ? 'fade-out'
-            : ''
-        }`}
-        aria-hidden="true"
-      />
 
       <div className="global-noise-overlay" aria-hidden="true" />
       <GrainySidePanel />
+      <DiaGradient />
       <HeatTrailCanvas />
       <CustomCursor />
 
-      {/* Main Shell Container */}
+      {/* Main Shell Container: Smooth Fade & Blur Reveal from Black to White */}
       <main
-        className={`container main-blur-transition ${
-          mainState === 'blur-in' || mainState === 'ready' ? 'revealed' : ''
-        }`}
+        className={`container main-reveal-container phase-${revealPhase}`}
       >
         {/* Clean Static Header */}
         <Header onHeaderClick={handleHeaderNameClick} />

@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { playHoverSound } from '../utils/playHoverSound'
 
 export default function Experience() {
   const [hoveredIndex, setHoveredIndex] = useState(null)
@@ -38,6 +39,11 @@ export default function Experience() {
     },
   ]
 
+  const handleMouseEnter = (index) => {
+    setHoveredIndex(index)
+    playHoverSound()
+  }
+
   return (
     <section className="experience">
       <h2 className="section-label">Experience</h2>
@@ -50,7 +56,7 @@ export default function Experience() {
               <div
                 key={`${item.company}-${index}`}
                 className={`table-row-wrapper ${isHovered ? 'hovered' : ''}`}
-                onMouseEnter={() => setHoveredIndex(index)}
+                onMouseEnter={() => handleMouseEnter(index)}
                 onMouseLeave={() => setHoveredIndex(null)}
               >
                 <div className="table-row">

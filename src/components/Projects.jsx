@@ -1,4 +1,5 @@
 import React from 'react'
+import { playHoverSound } from '../utils/playHoverSound'
 
 export default function Projects() {
   return (
@@ -6,7 +7,10 @@ export default function Projects() {
       <h2 className="section-label">Selected Projects</h2>
       <div className="table-list">
         <div className="table-group">
-          <div className="table-row">
+          <div
+            className="table-row"
+            onMouseEnter={playHoverSound}
+          >
             <span className="table-year">2026</span>
             <div className="table-title-wrap">
               <a
