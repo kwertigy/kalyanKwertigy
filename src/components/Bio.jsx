@@ -5,6 +5,7 @@ export default function Bio() {
   const [activeRange, setActiveRange] = useState({ start: -1, end: -1 })
   const isRunningRef = useRef(false)
 
+  // Trigger Design Engineer Code-Chip Cascade
   const triggerBadgeCascade = () => {
     if (isRunningRef.current) return
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
