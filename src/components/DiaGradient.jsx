@@ -5,35 +5,41 @@ export default function DiaGradient() {
 
   useEffect(() => {
     const handleScroll = () => {
-      const scrollPosition = window.scrollY + window.innerHeight
+      const windowHeight = window.innerHeight || document.documentElement.clientHeight
+      const scrollPosition = (window.scrollY || window.pageYOffset) + windowHeight
       const totalHeight = Math.max(
         document.body.scrollHeight,
-        document.documentElement.scrollHeight
+        document.documentElement.scrollHeight,
+        document.body.offsetHeight,
+        document.documentElement.offsetHeight
       )
 
-      // Calculate how close we are to the bottom of the page (within 450px)
+      // Calculate distance to page bottom
       const distanceToBottom = totalHeight - scrollPosition
 
-      // 450px from bottom: opacity 0
-      // 0px from bottom (at end of page): opacity 1.0
-      if (distanceToBottom >= 450) {
+      // On mobile screens, use a 320px threshold for dynamic URL bar compensation
+      const fadeThreshold = window.innerWidth < 768 ? 320 : 450
+
+      if (distanceToBottom >= fadeThreshold) {
         setOpacity(0)
       } else {
-        const rawProgress = (450 - distanceToBottom) / 450
+        const rawProgress = (fadeThreshold - distanceToBottom) / fadeThreshold
         const clampedProgress = Math.max(0, Math.min(1, rawProgress))
-        // Smooth quadratic curve for luxurious fade
-        const easedOpacity = Math.pow(clampedProgress, 1.4)
+        // Smooth curve for opacity fade
+        const easedOpacity = Math.pow(clampedProgress, 1.3)
         setOpacity(easedOpacity)
       }
     }
 
     window.addEventListener('scroll', handleScroll, { passive: true })
     window.addEventListener('resize', handleScroll, { passive: true })
+    window.addEventListener('touchmove', handleScroll, { passive: true })
     handleScroll()
 
     return () => {
       window.removeEventListener('scroll', handleScroll)
       window.removeEventListener('resize', handleScroll)
+      window.removeEventListener('touchmove', handleScroll)
     }
   }, [])
 
@@ -66,7 +72,7 @@ export default function DiaGradient() {
             <stop offset="100%" stopColor="#ec4899" stopOpacity="0" />
           </linearGradient>
 
-          {/* Super-Smooth 44px Gaussian Blur Filter */}
+          {/* Super-Smooth Gaussian Blur Filter */}
           <filter id="diaGlowBlur" x="-40%" y="-40%" width="180%" height="180%">
             <feGaussianBlur stdDeviation="44" />
           </filter>

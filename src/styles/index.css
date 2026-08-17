@@ -177,7 +177,113 @@ html, body {
   }
 }
 
-/* ===== Header Pure PNG Character Logo (Non-clickable) ===== */
+/* ===== Authentic Real Cutout Ransom Logo (Unified Scalable Image Component) ===== */
+.ransom-header-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  user-select: none;
+  transition: opacity 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ransom-header-name.is-swapping {
+  opacity: 0;
+  transform: scale(0.92) translateY(-4px);
+  filter: blur(4px);
+}
+
+.normal-header-title {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text);
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+
+.ransom-real-logo {
+  display: inline-flex;
+  align-items: center;
+  user-select: none;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+.ransom-real-scrap-wrapper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform, opacity;
+  animation: ransom-slam-in 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.ransom-real-scrap-img {
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 1.5px 3px rgba(0, 0, 0, 0.22));
+  user-select: none;
+  pointer-events: none;
+}
+
+.ransom-real-space {
+  display: inline-block;
+}
+
+@keyframes ransom-slam-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) rotate(14deg) scale(0.85);
+    filter: drop-shadow(0 2px 3px rgba(20,20,25,0.16)) blur(3.5px);
+  }
+  to {
+    opacity: 1;
+    filter: drop-shadow(0 1.5px 3px rgba(0, 0, 0, 0.22)) blur(0px);
+  }
+}
+
+/* ===== Header Layout (Title left, Pronunciation Image on Left side of Face Logo) ===== */
+.header-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.header-right-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.header-annotation-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 64px;
+  max-width: 220px;
+  user-select: none;
+}
+
+.header-annotation-img {
+  height: 100%;
+  width: auto;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  opacity: 0.92;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.header-annotation-container:hover .header-annotation-img {
+  opacity: 1;
+  transform: scale(1.03);
+}
+
+.dark-mode-active .header-annotation-img {
+  filter: invert(1);
+  mix-blend-mode: screen;
+}
+
 .header-logo-container {
   width: 52px;
   height: auto;
@@ -822,12 +928,6 @@ html.lenis, html.lenis body {
   gap: 0.35rem;
 }
 
-.header-top-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
 .name {
   font-size: 16px;
   font-weight: 500;
@@ -1284,5 +1384,25 @@ html.lenis, html.lenis body {
   .table-row {
     grid-template-columns: 60px 1fr auto;
   }
-}
 
+  .header-top-row {
+    align-items: flex-start;
+  }
+
+  .header-annotation-container {
+    height: 52px;
+    max-width: 170px;
+  }
+
+  .dia-gradient-container {
+    height: 42vh;
+    left: -10vw;
+    right: -10vw;
+    width: 120vw;
+  }
+
+  .dia-gradient-svg {
+    filter: blur(20px);
+    bottom: -15px;
+  }
+}

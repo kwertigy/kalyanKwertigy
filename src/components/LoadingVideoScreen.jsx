@@ -5,6 +5,13 @@ export default function LoadingVideoScreen({ onComplete }) {
   const loopCountRef = useRef(0)
   const [isFading, setIsFading] = useState(false)
 
+  const finishLoading = () => {
+    setIsFading(true)
+    setTimeout(() => {
+      if (onComplete) onComplete()
+    }, 350)
+  }
+
   const handleVideoEnded = () => {
     loopCountRef.current += 1
     if (loopCountRef.current < 2) {
@@ -19,18 +26,18 @@ export default function LoadingVideoScreen({ onComplete }) {
     }
   }
 
-  const finishLoading = () => {
-    setIsFading(true)
-    setTimeout(() => {
-      if (onComplete) onComplete()
-    }, 350)
-  }
-
   useEffect(() => {
-    // Safety fallback timer if video fails to autoplay
+    if (videoRef.current) {
+      videoRef.current.play().catch(() => {
+        // Fallback for mobile power-saver / low-data mode blocking video autoplay
+        finishLoading()
+      })
+    }
+
+    // Mobile-safe fallback timer if video load or playback hangs
     const fallbackTimer = setTimeout(() => {
       finishLoading()
-    }, 9500)
+    }, 6500)
 
     return () => clearTimeout(fallbackTimer)
   }, [])
@@ -43,6 +50,8 @@ export default function LoadingVideoScreen({ onComplete }) {
         autoPlay
         muted
         playsInline
+        webkit-playsinline="true"
+        preload="auto"
         onEnded={handleVideoEnded}
         className="cinematic-video-player"
       />
