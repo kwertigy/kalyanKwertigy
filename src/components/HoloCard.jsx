@@ -32,7 +32,7 @@ export default function HoloCard({ onOpen }) {
   return (
     <section className="holo-card-section" ref={wrap}>
       <button type="button" className={`holo-card ${live ? 'is-live' : ''}`} onClick={onOpen} aria-label="Open selected work">
-        <img src="/holo/card-poster.png" alt="" className="holo-card-still" draggable="false" />
+        <img src="/holo/card-poster.jpg" alt="" className="holo-card-still" draggable="false" />
         <div className="holo-card-canvas" ref={host} />
       </button>
       <button type="button" className="work-link holo-card-label" onClick={onOpen}>Selected work →</button>
