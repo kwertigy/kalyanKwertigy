@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kalyankwertigy.vercel.app/sitemap.xml
+Sitemap: https://kwer.vercel.app/sitemap.xml

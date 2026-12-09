@@ -1,7 +1,7 @@
 import React from 'react'
 import { playHoverSound } from '../utils/playHoverSound'
 
-export default function Projects() {
+export default function Projects({ onOpenWork }) {
   return (
     <section className="projects">
       <h2 className="section-label">Selected Projects</h2>
@@ -29,6 +29,9 @@ export default function Projects() {
             A curated visual archive celebrating India’s iconic music videos, visual art, and creative direction.
           </div>
         </div>
+        <button type="button" className="work-link work-link-row" onClick={onOpenWork}>
+          See all motion work →
+        </button>
       </div>
     </section>
   )

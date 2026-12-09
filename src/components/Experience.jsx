@@ -11,7 +11,7 @@ export default function Experience() {
       company: 'Vortex Films',
       url: 'https://vortexfilms.in/',
       meta: 'Present',
-      info: 'joined as a full time motion designer and sound designer in vortex labs.!! worked on multiple projects.',
+      info: 'Full-time motion and sound designer across Vortex Films’ client projects.',
     },
     {
       year: 'Aug 2025',
@@ -19,7 +19,7 @@ export default function Experience() {
       company: 'Vortex Films',
       url: 'https://vortexfilms.in/',
       meta: 'Aug 2026',
-      info: 'freelancer at vortex labs',
+      info: 'Freelance motion design for Vortex Films before joining full-time.',
     },
     {
       year: 'Aug 2025',
@@ -27,7 +27,7 @@ export default function Experience() {
       company: 'BehindFrame',
       url: 'https://www.instagram.com/behindframein/',
       meta: 'Present',
-      info: 'we showcase the best of india',
+      info: 'Founded and curate a visual archive of India’s best music videos, visual art and creative direction.',
     },
     {
       year: '2022',
@@ -35,7 +35,7 @@ export default function Experience() {
       company: 'Kwertigy',
       url: 'https://www.instagram.com/kwertigy/',
       meta: 'Present',
-      info: 'motion designer/editor/sfx/3d i make some edits sometimes..',
+      info: 'Independent motion design, editing, sound design and 3D — personal and client work since 2022.',
     },
   ]
 

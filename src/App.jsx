@@ -99,7 +99,7 @@ function App() {
         className={`container main-reveal-container phase-${revealPhase}`}
       >
         {/* Clean Static Header */}
-        <Header onHeaderClick={handleHeaderNameClick} />
+        <Header onHeaderClick={handleHeaderNameClick} onOpenWork={handleHeaderNameClick} isWorkView={isDarkMode} />
 
         {/* Content Below Header with Blur Transition & Inverted Dark Mode */}
         <div className={`content-below-header ${isTransitioningView ? 'is-blurring-out' : 'is-revealed'}`}>
@@ -108,7 +108,7 @@ function App() {
               <Bio />
               <Tools />
               <Experience />
-              <Projects />
+              <Projects onOpenWork={handleHeaderNameClick} />
               <Footer />
             </>
           ) : (

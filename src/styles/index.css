@@ -1492,3 +1492,42 @@ html.lenis, html.lenis body {
     bottom: -15px;
   }
 }
+
+/* ===== Work link + Work page ===== */
+.work-link {
+  background: none; border: 0; padding: 0; font: inherit; color: var(--text);
+  text-decoration: underline; text-decoration-color: var(--border-hairline);
+  text-underline-offset: 3px; cursor: pointer; transition: color .2s ease;
+}
+.work-link:hover { color: var(--accent-pink); text-decoration-color: var(--accent-pink); }
+.work-link-row { align-self: flex-start; margin-top: .75rem; font-size: 13.5px; }
+
+.reel { margin: 0; display: flex; flex-direction: column; gap: .6rem; }
+.reel video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; background: #000; display: block; }
+.reel figcaption { display: flex; justify-content: space-between; font-size: 13px; color: var(--text-muted); }
+.reel-actions { display: flex; gap: 1rem; }
+.reel-actions a, .reel-actions .work-link { color: var(--text-muted); font-size: 13px; }
+
+.work-row {
+  display: grid; grid-template-columns: 75px 1fr auto; align-items: center;
+  min-height: 44px; font-size: 14.5px; color: var(--text); text-decoration: none;
+  border-bottom: 1px solid var(--border-hairline); transition: padding-left .3s var(--stagger-ease);
+}
+.work-row:hover { padding-left: 6px; }
+.work-row:hover .work-title { color: var(--accent-pink); }
+.work-client { color: var(--text-muted); }
+.work-thumb-mobile { display: none; }
+
+.work-hover-preview {
+  position: fixed; z-index: 50; width: 280px; aspect-ratio: 16 / 9; object-fit: cover;
+  border-radius: 6px; pointer-events: none; transform: translate(24px, -50%);
+  box-shadow: 0 12px 40px rgba(0,0,0,.35); animation: previewIn .25s var(--stagger-ease);
+}
+@keyframes previewIn { from { opacity: 0; transform: translate(24px, -50%) scale(.94); } }
+
+@media (pointer: coarse), (max-width: 640px) {
+  .work-hover-preview { display: none; }
+  .work-row { grid-template-columns: 1fr auto; row-gap: .5rem; padding: .75rem 0; }
+  .work-row .table-year { display: none; }
+  .work-thumb-mobile { display: block; grid-column: 1 / -1; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; }
+}

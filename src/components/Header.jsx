@@ -2,7 +2,9 @@ import React from 'react'
 import RansomHeaderName from './RansomHeaderName'
 import pronounImg from '../assets/pronoun.png'
 
-export default function Header({ onHeaderClick }) {
+const updated = new Date(__BUILD_DATE__).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'Asia/Kolkata' })
+
+export default function Header({ onHeaderClick, onOpenWork, isWorkView }) {
   return (
     <header className="header">
       <div className="header-top-row">
@@ -20,7 +22,15 @@ export default function Header({ onHeaderClick }) {
           </div>
         </div>
       </div>
-      <div className="updated-date">Updated Aug 12</div>
+      <div className="updated-date">
+        Updated {updated}
+        {!isWorkView && (
+          <>
+            {' · '}
+            <button type="button" className="work-link" onClick={onOpenWork}>View work →</button>
+          </>
+        )}
+      </div>
     </header>
   )
 }
