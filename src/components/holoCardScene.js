@@ -12,8 +12,8 @@ export async function mountHoloCard(host) {
 
   const scene = new THREE.Scene()
   const camera = new THREE.PerspectiveCamera()
-  const holo = new Holo(renderer, { assets: '/holo/assets/' })
-  const card = holo.card({ material: 'prism', settings: { 'scene.background': 'white', 'dof.on': false } })
+  const holo = new Holo(renderer, { assets: '/holo/assets/', background: 'white' })
+  const card = holo.card({ material: 'prism', settings: { 'dof.on': false } })
   scene.add(card)
   const obj = holo.get(card)
   await Promise.race([obj.ready, new Promise((_, rej) => setTimeout(() => rej(new Error('holo timeout')), 60000))])
