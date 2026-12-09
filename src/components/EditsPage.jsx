@@ -45,7 +45,11 @@ export default function EditsPage({ onBackToBio }) {
   useEffect(() => {
     videoRefs.current.forEach((v, i) => {
       if (!v) return
-      if (i === active) { v.muted = muted; v.play().catch(() => {}) } else v.pause()
+      if (i === active) {
+        v.muted = muted
+        const go = () => v.play().catch(() => { v.muted = true; v.play().catch(() => {}) })
+        v.readyState >= 2 ? go() : v.addEventListener('loadeddata', go, { once: true })
+      } else v.pause()
     })
   }, [active, muted])
 
@@ -88,7 +92,7 @@ export default function EditsPage({ onBackToBio }) {
                   className={`stage-video ${i === active ? 'is-active' : ''}`}
                   src={w.preview}
                   poster={w.poster || undefined}
-                  muted loop playsInline preload={i < 2 ? 'auto' : 'metadata'}
+                  muted autoPlay={i === 0} loop playsInline preload={i < 2 ? 'auto' : 'metadata'}
                 />
               ))}
             </div>
