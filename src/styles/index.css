@@ -1537,3 +1537,20 @@ html.lenis, html.lenis body {
   .stage-video { transition: opacity .3s; clip-path: none; transform: none; filter: none; opacity: 0; }
   .stage-video.is-active { opacity: 1; }
 }
+
+/* ===== Kalyan masthead (East Asian editorial) ===== */
+.name { font-size: inherit; }
+.kmark { position: relative; display: grid; grid-template-columns: auto auto auto; align-items: end; column-gap: .7rem; cursor: pointer; user-select: none; }
+.kmark-kana { writing-mode: vertical-rl; font-family: "Noto Sans JP", sans-serif; font-weight: 500; font-size: 11px; letter-spacing: .35em; color: var(--text-muted); align-self: stretch; padding-bottom: .35rem; }
+.kmark-word { display: flex; overflow: hidden; font-family: "Inter", var(--font-family); font-weight: 700; font-size: clamp(3rem, 9vw, 5.2rem); letter-spacing: -0.065em; line-height: .86; padding: .06em .08em .04em 0; color: var(--text); }
+.kmark-char { display: inline-block; min-width: .32em; transform: translateY(105%); transition: transform 1s var(--stagger-ease), color .3s ease; }
+.kmark.is-ready .kmark-char { transform: translateY(0); }
+.kmark-seal { align-self: start; margin-top: .25rem; width: 26px; height: 26px; border-radius: 50%; background: #e4002b; color: #fff; display: grid; place-items: center; font-family: "Noto Sans JP", sans-serif; font-weight: 900; font-size: 13px; transform: scale(0) rotate(-40deg); transition: transform .8s cubic-bezier(.34,1.56,.64,1) .45s; }
+.kmark.is-ready .kmark-seal { transform: scale(1) rotate(0); }
+.kmark:hover .kmark-seal { transform: scale(1.12) rotate(12deg); transition-delay: 0s; }
+.kmark-meta { grid-column: 2 / 4; margin-top: .55rem; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.kmark-meta span { margin: 0 .6em; opacity: .5; }
+.header-top-row { align-items: flex-start; }
+.dark-mode-active .kmark-word { color: var(--text); }
+@media (max-width: 640px) { .kmark-seal { width: 22px; height: 22px; font-size: 11px; } }
+@media (prefers-reduced-motion: reduce) { .kmark-char, .kmark-seal { transform: none !important; transition: none; } }
