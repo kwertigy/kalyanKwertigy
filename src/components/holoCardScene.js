@@ -12,7 +12,9 @@ export async function mountHoloCard(host) {
   const scene = new THREE.Scene()
   const camera = new THREE.PerspectiveCamera()
   const holo = new Holo(renderer, { assets: '/holo/assets/', background: '#fdfdfc' })
-  const card = holo.card({
+  const q = new URLSearchParams(location.search).get('holo')
+  window.__holoKit = holo
+  const card = q ? holo.card({ material: q }) : holo.card({
     material: 'emboss',
     look: 'plain',
     settings: {
@@ -26,7 +28,7 @@ export async function mountHoloCard(host) {
   })
   scene.add(card)
   const obj = holo.get(card)
-  await obj.ready
+  await Promise.race([obj.ready, new Promise((_, rej) => setTimeout(() => rej(new Error('holo timeout')), 20000))])
 
   const frame = () => { const [w, h] = size(); renderer.setSize(w, h); shotCamera(camera, obj, { aspect: w / h }) }
   frame()
