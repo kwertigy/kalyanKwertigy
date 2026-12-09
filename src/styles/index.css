@@ -1548,3 +1548,4 @@ html.lenis, html.lenis body {
 .holo-card.is-live .holo-card-still { opacity: 0; }
 .holo-card-canvas canvas { display: block; width: 100% !important; height: 100% !important; }
 .holo-card-label { font-size: 13.5px; }
+.holo-card-canvas { -webkit-mask-image: radial-gradient(ellipse 62% 58% at 50% 50%, #000 70%, transparent 100%); mask-image: radial-gradient(ellipse 62% 58% at 50% 50%, #000 70%, transparent 100%); }

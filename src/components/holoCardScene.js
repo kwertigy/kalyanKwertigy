@@ -3,8 +3,7 @@ import * as THREE from 'three'
 import { Holo, shotCamera, shotRotation } from '../vendor/holo.js'
 
 export async function mountHoloCard(host) {
-  const renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true })
-  renderer.setClearColor(0x000000, 0)
+  const renderer = new THREE.WebGLRenderer({ antialias: false })
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
   const size = () => { const r = host.getBoundingClientRect(); return [r.width, r.height] }
   renderer.setSize(...size())
@@ -12,7 +11,7 @@ export async function mountHoloCard(host) {
 
   const scene = new THREE.Scene()
   const camera = new THREE.PerspectiveCamera()
-  const holo = new Holo(renderer, { assets: '/holo/assets/', background: 'white' })
+  const holo = new Holo(renderer, { assets: '/holo/assets/', background: '#fdfdfc' })
   const card = holo.card({ material: 'prism', settings: { 'dof.on': false } })
   scene.add(card)
   const obj = holo.get(card)
@@ -39,7 +38,7 @@ export async function mountHoloCard(host) {
     if (!running) return
     t += 0.016
     // gentle idle sway so the foil shimmers even without a cursor (touch screens)
-    const idleX = Math.sin(t * 0.7) * 4, idleY = Math.cos(t * 0.5) * 6
+    const idleX = Math.sin(t * 0.6) * 9, idleY = Math.cos(t * 0.45) * 16
     now.x += (target.x + idleX - now.x) * 0.1
     now.y += (target.y + idleY - now.y) * 0.1
     card.rotation.set(rest.x + THREE.MathUtils.degToRad(now.x), rest.y + THREE.MathUtils.degToRad(now.y), rest.z, 'XYZ')
