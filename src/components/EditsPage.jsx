@@ -2,8 +2,8 @@ import React, { useEffect, useRef, useState } from 'react'
 import { SHOWREEL, WORK, PLACEHOLDER_WORK } from '../data/work'
 import { playHoverSound } from '../utils/playHoverSound'
 
-const reel = SHOWREEL.src || __SHOW_PLACEHOLDERS__
-  ? [{ year: '2026', title: 'Showreel', client: 'Selected work', role: 'Motion · Edit · Sound', preview: SHOWREEL.src || '/loading.mp4', link: SHOWREEL.link }]
+const reel = (SHOWREEL.src || __SHOW_PLACEHOLDERS__)
+  ? [{ year: '2026', title: 'Showreel', client: 'Selected work', role: 'Motion · Edit · Sound', preview: SHOWREEL.src || '/loading.mp4', poster: SHOWREEL.poster, link: SHOWREEL.link }]
   : []
 const items = [...reel, ...(WORK.length ? WORK : (__SHOW_PLACEHOLDERS__ ? PLACEHOLDER_WORK : []))]
 const pad = (n) => String(n).padStart(2, '0')
@@ -87,6 +87,7 @@ export default function EditsPage({ onBackToBio }) {
                   ref={(el) => (videoRefs.current[i] = el)}
                   className={`stage-video ${i === active ? 'is-active' : ''}`}
                   src={w.preview}
+                  poster={w.poster || undefined}
                   muted loop playsInline preload={i < 2 ? 'auto' : 'metadata'}
                 />
               ))}

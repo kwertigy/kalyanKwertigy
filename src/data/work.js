@@ -3,8 +3,8 @@
 // link: where clicking the row goes (Vimeo / YouTube / Instagram / case study)
 
 export const SHOWREEL = {
-  src: '',      // e.g. '/work/reel-2026.mp4'  (muted loop, 30–60s)
-  poster: '',   // e.g. '/work/reel-poster.jpg'
+  src: '/work/showreel.mp4',
+  poster: '/work/showreel-poster.jpg',
   link: '',     // full-quality version, e.g. Vimeo URL
 }
 

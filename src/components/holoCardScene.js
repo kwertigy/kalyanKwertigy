@@ -3,7 +3,8 @@ import * as THREE from 'three'
 import { Holo, shotCamera, shotRotation } from '../vendor/holo.js'
 
 export async function mountHoloCard(host) {
-  const renderer = new THREE.WebGLRenderer({ antialias: false })
+  const renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true })
+  renderer.setClearColor(0x000000, 0)
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
   const size = () => { const r = host.getBoundingClientRect(); return [r.width, r.height] }
   renderer.setSize(...size())
@@ -11,24 +12,11 @@ export async function mountHoloCard(host) {
 
   const scene = new THREE.Scene()
   const camera = new THREE.PerspectiveCamera()
-  const holo = new Holo(renderer, { assets: '/holo/assets/', background: '#fdfdfc' })
-  const q = new URLSearchParams(location.search).get('holo')
-  window.__holoKit = holo
-  const card = q ? holo.card({ material: q }) : holo.card({
-    material: 'emboss',
-    look: 'plain',
-    settings: {
-      'emboss.logo': '/favicon.png',
-      'emboss.foil': 'rainbow',
-      'emboss.width': 40,
-      'emboss.x': 31.5,
-      'emboss.y': 46,
-      'dof.on': false,
-    },
-  })
+  const holo = new Holo(renderer, { assets: '/holo/assets/' })
+  const card = holo.card({ material: 'prism', settings: { 'scene.background': 'white', 'dof.on': false } })
   scene.add(card)
   const obj = holo.get(card)
-  await Promise.race([obj.ready, new Promise((_, rej) => setTimeout(() => rej(new Error('holo timeout')), 20000))])
+  await Promise.race([obj.ready, new Promise((_, rej) => setTimeout(() => rej(new Error('holo timeout')), 60000))])
 
   const frame = () => { const [w, h] = size(); renderer.setSize(w, h); shotCamera(camera, obj, { aspect: w / h }) }
   frame()
