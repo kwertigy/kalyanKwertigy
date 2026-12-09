@@ -1537,3 +1537,13 @@ html.lenis, html.lenis body {
   .stage-video { transition: opacity .3s; clip-path: none; transform: none; filter: none; opacity: 0; }
   .stage-video.is-active { opacity: 1; }
 }
+
+/* ===== Holographic work card ===== */
+.holo-card-section { display: flex; flex-direction: column; align-items: center; gap: .9rem; padding: 2rem 0 1rem; }
+.holo-card { position: relative; width: min(340px, 80vw); aspect-ratio: 3 / 4; padding: 0; border: 0; background: transparent; cursor: pointer;
+  opacity: 0; transform: translateY(16px); transition: opacity .9s var(--stagger-ease), transform .9s var(--stagger-ease); }
+.holo-card.holo-ready, .holo-card.holo-fallback { opacity: 1; transform: none; }
+.holo-card-canvas { position: absolute; inset: 0; }
+.holo-card-canvas canvas { display: block; width: 100% !important; height: 100% !important; }
+.holo-card-fallback { position: absolute; inset: 22% 18%; width: 64%; object-fit: contain; mix-blend-mode: multiply; }
+.holo-card-label { font-size: 13.5px; }

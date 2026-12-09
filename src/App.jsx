@@ -5,6 +5,7 @@ import Tools from './components/Tools'
 import Experience from './components/Experience'
 import Projects from './components/Projects'
 import Footer from './components/Footer'
+import HoloCard from './components/HoloCard'
 import EditsPage from './components/EditsPage'
 import CustomCursor from './components/CustomCursor'
 import HeatTrailCanvas from './components/HeatTrailCanvas'
@@ -112,6 +113,7 @@ function App() {
               <Tools />
               <Experience />
               <Projects onOpenWork={handleHeaderNameClick} />
+              <HoloCard onOpen={handleHeaderNameClick} />
               <Footer />
             </>
           ) : (
