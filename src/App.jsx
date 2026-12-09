@@ -32,8 +32,9 @@ function App() {
 
     // Lenis smooth scroll
     const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1 - Math.pow(1 - t, 3)),
+      lerp: 0.085,
+      wheelMultiplier: 0.9,
+      smoothWheel: true,
     })
 
     function raf(time) {
@@ -65,6 +66,7 @@ function App() {
 
     setTimeout(() => {
       setCurrentView((prev) => (prev === 'bio' ? 'edits' : 'bio'))
+      window.scrollTo(0, 0)
       setIsTransitioningView(false)
     }, 260)
   }
@@ -75,6 +77,7 @@ function App() {
 
     setTimeout(() => {
       setCurrentView('bio')
+      window.scrollTo(0, 0)
       setIsTransitioningView(false)
     }, 260)
   }

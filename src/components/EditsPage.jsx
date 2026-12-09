@@ -1,82 +1,104 @@
-import React, { useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { SHOWREEL, WORK, PLACEHOLDER_WORK } from '../data/work'
 import { playHoverSound } from '../utils/playHoverSound'
 
-const items = WORK.length ? WORK : (__SHOW_PLACEHOLDERS__ ? PLACEHOLDER_WORK : [])
-const reelSrc = SHOWREEL.src || (__SHOW_PLACEHOLDERS__ ? '/loading.mp4' : '')
+const reel = SHOWREEL.src || __SHOW_PLACEHOLDERS__
+  ? [{ year: '2026', title: 'Showreel', client: 'Selected work', role: 'Motion · Edit · Sound', preview: SHOWREEL.src || '/loading.mp4', link: SHOWREEL.link }]
+  : []
+const items = [...reel, ...(WORK.length ? WORK : (__SHOW_PLACEHOLDERS__ ? PLACEHOLDER_WORK : []))]
+const pad = (n) => String(n).padStart(2, '0')
 
 export default function EditsPage({ onBackToBio }) {
-  const [active, setActive] = useState(null)
-  const [pos, setPos] = useState({ x: 0, y: 0 })
+  const [active, setActive] = useState(0)
   const [muted, setMuted] = useState(true)
-  const reelRef = useRef(null)
+  const rowRefs = useRef([])
+  const videoRefs = useRef([])
+  const activeRef = useRef(0)
 
-  const toggleSound = () => {
-    if (!reelRef.current) return
-    reelRef.current.muted = !muted
-    setMuted(!muted)
-  }
+  // Scroll wheel: rows rotate/fade by distance from viewport centre
+  useEffect(() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    let raf
+    const tick = () => {
+      const mid = window.innerHeight / 2
+      let best = 0, bestD = Infinity
+      rowRefs.current.forEach((el, i) => {
+        if (!el) return
+        const r = el.getBoundingClientRect()
+        const d = (r.top + r.height / 2 - mid) / mid // -1..1 across viewport
+        const a = Math.min(Math.abs(d), 1.4)
+        if (!reduced) {
+          el.style.transform = `perspective(900px) rotateX(${(-d * 38).toFixed(2)}deg) scale(${(1 - a * 0.12).toFixed(3)})`
+          el.style.opacity = (1 - a * 0.75).toFixed(3)
+          el.style.filter = `blur(${(a * 2.2).toFixed(2)}px)`
+        }
+        if (Math.abs(d) < bestD) { bestD = Math.abs(d); best = i }
+      })
+      if (best !== activeRef.current) { activeRef.current = best; setActive(best); playHoverSound() }
+      raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [])
+
+  // Only the active clip plays
+  useEffect(() => {
+    videoRefs.current.forEach((v, i) => {
+      if (!v) return
+      if (i === active) { v.muted = muted; v.play().catch(() => {}) } else v.pause()
+    })
+  }, [active, muted])
+
+  const cur = items[active]
 
   return (
-    <div className="edits-page-container" onMouseMove={(e) => setPos({ x: e.clientX, y: e.clientY })}>
+    <div className="edits-page-container work-page">
       <div className="edits-header-nav">
         <button className="back-button icon-only-back" onClick={onBackToBio} title="Back to Portfolio">
           <span className="back-arrow" style={{ fontSize: '18px' }}>←</span>
         </button>
+        <span className="edits-nav-tag">Scroll</span>
       </div>
 
-      <div className="edits-hero">
-        <h1 className="edits-main-title">Selected Motion & Edits</h1>
-      </div>
-
-      {reelSrc ? (
-        <figure className="reel">
-          <video ref={reelRef} src={reelSrc} poster={SHOWREEL.poster || undefined} autoPlay muted loop playsInline />
-          <figcaption>
-            <span>Showreel 2026</span>
-            <span className="reel-actions">
-              <button type="button" className="work-link" onClick={toggleSound}>{muted ? 'Sound on' : 'Mute'}</button>
-              {SHOWREEL.link && <a href={SHOWREEL.link} target="_blank" rel="noopener noreferrer">Full quality ↗</a>}
-            </span>
-          </figcaption>
-        </figure>
-      ) : null}
-
-      {items.length > 0 ? (
-        <section>
-          <h2 className="section-label">Work</h2>
-          <div className="table-group">
-            {items.map((w, i) => (
-              <a
-                key={i}
-                href={w.link}
-                target={w.link?.startsWith('http') ? '_blank' : undefined}
-                rel="noopener noreferrer"
-                className="work-row"
-                onMouseEnter={() => { setActive(i); playHoverSound() }}
-                onMouseLeave={() => setActive(null)}
-              >
-                <span className="table-year">{w.year}</span>
-                <span className="work-title">{w.title} <span className="work-client">— {w.client}</span></span>
-                <span className="table-meta">{w.role}</span>
-                {w.preview && <video className="work-thumb-mobile" src={w.preview} muted loop playsInline autoPlay preload="metadata" />}
-              </a>
-            ))}
-          </div>
-        </section>
+      {items.length === 0 ? (
+        <>
+          <h1 className="edits-main-title">Selected Motion & Edits</h1>
+          <p className="edits-subtitle">New work coming soon.</p>
+        </>
       ) : (
-        <p className="edits-subtitle">New work coming soon.</p>
-      )}
+        <div className="work-split">
+          <ol className="work-wheel">
+            {items.map((w, i) => (
+              <li key={i} ref={(el) => (rowRefs.current[i] = el)} className={`wheel-item ${i === active ? 'is-active' : ''}`}>
+                <a href={w.link || undefined} target={w.link?.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer">
+                  <span className="wheel-index">{pad(i + 1)}</span>
+                  <span className="wheel-title">{w.title}</span>
+                  <span className="wheel-meta">{w.client} · {w.year}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
 
-      {active !== null && items[active]?.preview && (
-        <video
-          key={active}
-          className="work-hover-preview"
-          src={items[active].preview}
-          style={{ left: pos.x, top: pos.y }}
-          autoPlay muted loop playsInline
-          aria-hidden="true"
-        />
+          <aside className="work-stage" aria-live="polite">
+            <div className="stage-frame">
+              {items.map((w, i) => (
+                <video
+                  key={i}
+                  ref={(el) => (videoRefs.current[i] = el)}
+                  className={`stage-video ${i === active ? 'is-active' : ''}`}
+                  src={w.preview}
+                  muted loop playsInline preload={i < 2 ? 'auto' : 'metadata'}
+                />
+              ))}
+            </div>
+            <div className="stage-caption">
+              <span className="stage-count">{pad(active + 1)} / {pad(items.length)}</span>
+              <span className="stage-role">{cur?.role}</span>
+              <button type="button" className="work-link" onClick={() => setMuted(!muted)}>{muted ? 'Sound on' : 'Mute'}</button>
+            </div>
+            <div className="stage-progress"><span style={{ transform: `scaleX(${(active + 1) / items.length})` }} /></div>
+          </aside>
+        </div>
       )}
     </div>
   )
