@@ -1,5 +1,5 @@
 import React from 'react'
-import KalyanMark from './KalyanMark'
+import RansomHeaderName from './RansomHeaderName'
 import pronounImg from '../assets/pronoun.png'
 
 const updated = new Date(__BUILD_DATE__).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'Asia/Kolkata' })
@@ -9,7 +9,7 @@ export default function Header({ onHeaderClick, onOpenWork, isWorkView }) {
     <header className="header">
       <div className="header-top-row">
         <h1 className="name">
-          <KalyanMark onClick={onHeaderClick} />
+          <RansomHeaderName onClick={onHeaderClick} />
         </h1>
 
         {/* Right Group: Pronunciation image (pronoun.png) on the LEFT side of the face image */}
